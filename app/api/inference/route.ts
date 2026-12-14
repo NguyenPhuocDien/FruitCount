@@ -4,11 +4,19 @@ import fs from 'fs'
 import path from 'path'
 import { ensureTempDir, newRunId, runModelScript, safeUnlink, saveUpload } from '@/lib/python-runner'
 import { getLocalModel } from '@/lib/fruitcount-models'
+import { acquireInference, authorizeBackend, forwardBackend } from '@/lib/backend'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
+export const maxDuration = 300
 
 export async function POST(req: NextRequest) {
+  const remote = await forwardBackend(req, '/api/inference')
+  if (remote) return remote
+  const denied = authorizeBackend(req)
+  if (denied) return denied
+  const release = acquireInference()
+  if (!release) return NextResponse.json({ error: 'Backend đang xử lý ảnh khác. Vui lòng thử lại.' }, { status: 429, headers: { 'Retry-After': '10' } })
   let modelPath: string | null = null
   let imagePath: string | null = null
   let labelsPath: string | null = null
@@ -18,6 +26,9 @@ export async function POST(req: NextRequest) {
     catch { throw new InvalidUpload('Không đọc được dữ liệu multipart của request.') }
     validateUploadForm(form)
     const modelFile = form.get('modelFile') as File | null
+    if (modelFile && process.env.FRUITCOUNT_ALLOW_MODEL_UPLOAD !== 'true') {
+      return NextResponse.json({ error: 'Server chỉ chạy model đã cài. Upload checkpoint bị tắt.' }, { status: 403 })
+    }
     const imageFile = form.get('imageFile') as File | null
     const imageBase64 = form.get('imageBase64') as string | null
     const labelsFile = form.get('labelsFile') as File | null
@@ -79,5 +90,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: false, error: err.message || 'Lỗi server khi xử lý inference.' }, { status: 500 })
   } finally {
     safeUnlink(modelPath, imagePath, labelsPath)
+    release()
   }
 }

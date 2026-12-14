@@ -8,22 +8,9 @@ import { Button } from '@/components/ui/button'
 
 export default function DataLabPage() {
   const [step, setStep] = useState(1)
-  const [csvFile, setCsvFile] = useState<File | null>(null)
   const [algorithmType, setAlgorithmType] = useState<'classification' | 'regression' | 'clustering'>('classification')
 
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault()
-  }
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault()
-    if (e.dataTransfer.files.length > 0) {
-      setCsvFile(e.dataTransfer.files[0])
-      setStep(2)
-    }
-  }
-
-  const steps = ['Upload dữ liệu', 'Thống kê', 'Chọn thuật toán', 'Kết quả']
+  const steps = ['Dữ liệu mẫu', 'Thống kê mẫu', 'Chọn thuật toán demo', 'Kết quả mẫu']
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -31,9 +18,9 @@ export default function DataLabPage() {
 
       <main className="flex-1 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold mb-2">Data Lab</h1>
+          <h1 className="text-4xl font-bold mb-2">Data Lab · Demo</h1>
           <p className="text-muted-foreground mb-8">
-            Phân tích dữ liệu, chạy thuật toán ML, và xem kết quả
+            Demo giao diện với số liệu mẫu cố định. Không đọc tệp, xử lý dữ liệu hay huấn luyện model; các lựa chọn không thay đổi kết quả mẫu.
           </p>
 
           {/* Stepper */}
@@ -68,21 +55,19 @@ export default function DataLabPage() {
           {/* Step 1: Upload */}
           {step === 1 && (
             <div className="border border-border rounded-lg p-8 bg-card max-w-2xl">
-              <h2 className="text-2xl font-bold mb-4">Bước 1: Tải dữ liệu</h2>
+              <h2 className="text-2xl font-bold mb-4">Bước 1: Dữ liệu mẫu</h2>
               <div
-                onDragOver={handleDragOver}
-                onDrop={handleDrop}
-                className="border-2 border-dashed border-border rounded-lg p-12 cursor-pointer hover:border-accent transition-colors text-center bg-background/50"
+                className="border-2 border-dashed border-border rounded-lg p-12 text-center bg-background/50"
               >
                 <Upload className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
-                <h3 className="font-semibold mb-2">Kéo thả file CSV hoặc Excel</h3>
+                <h3 className="font-semibold mb-2">Nhập CSV/Excel chưa khả dụng</h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  .csv, .xlsx, .xls • Giới hạn: 50MB, 100,000 dòng
+                  Walkthrough này chỉ sử dụng dữ liệu minh họa cố định.
                 </p>
-                <Button variant="outline">Chọn tệp</Button>
+                <Button variant="outline" disabled>Chọn tệp · Chưa khả dụng</Button>
               </div>
               <Button onClick={() => setStep(2)} className="mt-6 w-full">
-                Tiếp theo
+                Xem dữ liệu mẫu
               </Button>
             </div>
           )}
@@ -90,7 +75,7 @@ export default function DataLabPage() {
           {/* Step 2: Statistics */}
           {step === 2 && (
             <div className="border border-border rounded-lg p-8 bg-card max-w-4xl">
-              <h2 className="text-2xl font-bold mb-6">Bước 2: Thống kê</h2>
+              <h2 className="text-2xl font-bold mb-6">Bước 2: Thống kê mẫu (cố định)</h2>
               
               <div className="grid md:grid-cols-3 gap-4 mb-8">
                 <div className="bg-background/50 rounded-lg p-4 border border-border">
@@ -135,7 +120,7 @@ export default function DataLabPage() {
           {/* Step 3: Algorithm Selection */}
           {step === 3 && (
             <div className="border border-border rounded-lg p-8 bg-card max-w-4xl">
-              <h2 className="text-2xl font-bold mb-6">Bước 3: Chọn thuật toán</h2>
+              <h2 className="text-2xl font-bold mb-6">Bước 3: Chọn thuật toán (demo)</h2>
               
               <div className="mb-8">
                 <label className="font-semibold block mb-4">Loại bài toán</label>
@@ -199,7 +184,7 @@ export default function DataLabPage() {
                   Quay lại
                 </Button>
                 <Button onClick={() => setStep(4)} className="flex-1">
-                  Chạy thuật toán
+                  Xem kết quả mẫu
                 </Button>
               </div>
             </div>
@@ -208,38 +193,38 @@ export default function DataLabPage() {
           {/* Step 4: Results */}
           {step === 4 && (
             <div className="border border-border rounded-lg p-8 bg-card max-w-4xl">
-              <h2 className="text-2xl font-bold mb-6">Bước 4: Kết quả</h2>
+              <h2 className="text-2xl font-bold mb-6">Bước 4: Kết quả mẫu · Không phải kết quả huấn luyện</h2>
               
               <div className="grid md:grid-cols-4 gap-4 mb-8">
                 <div className="bg-background/50 rounded-lg p-4 border border-border">
-                  <p className="text-sm text-muted-foreground">Accuracy</p>
+                  <p className="text-sm text-muted-foreground">Accuracy (mẫu)</p>
                   <p className="text-2xl font-bold">92.5%</p>
                 </div>
                 <div className="bg-background/50 rounded-lg p-4 border border-border">
-                  <p className="text-sm text-muted-foreground">Precision</p>
+                  <p className="text-sm text-muted-foreground">Precision (mẫu)</p>
                   <p className="text-2xl font-bold">0.91</p>
                 </div>
                 <div className="bg-background/50 rounded-lg p-4 border border-border">
-                  <p className="text-sm text-muted-foreground">Recall</p>
+                  <p className="text-sm text-muted-foreground">Recall (mẫu)</p>
                   <p className="text-2xl font-bold">0.89</p>
                 </div>
                 <div className="bg-background/50 rounded-lg p-4 border border-border">
-                  <p className="text-sm text-muted-foreground">F1-Score</p>
+                  <p className="text-sm text-muted-foreground">F1-Score (mẫu)</p>
                   <p className="text-2xl font-bold">0.90</p>
                 </div>
               </div>
 
               <div className="bg-background/50 rounded-lg p-6 border border-border mb-8 h-64 flex items-center justify-center">
-                <p className="text-muted-foreground">Visualization will appear here</p>
+                <p className="text-muted-foreground">Biểu đồ chưa khả dụng trong bản demo</p>
               </div>
 
               <div className="flex gap-3">
-                <Button variant="outline" className="gap-2" onClick={() => alert('Downloading...')}>
+                <Button variant="outline" className="gap-2" disabled>
                   <RefreshCw className="w-4 h-4" />
-                  Tải kết quả
+                  Tải kết quả · Chưa khả dụng
                 </Button>
                 <Button variant="outline" onClick={() => setStep(3)}>
-                  Chạy lại
+                  Quay lại demo
                 </Button>
               </div>
             </div>

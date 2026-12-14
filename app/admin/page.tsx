@@ -30,7 +30,7 @@ interface DisplayUser {
 }
 
 const recentActivities = [
-  { action: 'Cập nhật phân quyền CSDL', detail: 'Quản trị viên đã cập nhật quyền người dùng', time: 'Vừa xong', icon: ShieldCheck, color: 'text-amber-500' },
+  { action: 'Cập nhật phân quyền demo cục bộ', detail: 'Quản trị viên đã cập nhật quyền người dùng', time: 'Vừa xong', icon: ShieldCheck, color: 'text-amber-500' },
   { action: 'Người dùng mới đăng ký', detail: 'Được tạo với vai trò mặc định (User)', time: '2 phút trước', icon: UserPlus, color: 'text-green-500' },
   { action: 'Lab mới được tạo', detail: 'CNN Image Classification', time: '15 phút trước', icon: FileText, color: 'text-blue-500' },
   { action: 'Cảnh báo hệ thống', detail: 'CPU usage > 80%', time: '1 giờ trước', icon: AlertTriangle, color: 'text-amber-500' },
@@ -49,7 +49,7 @@ function AdminDashboardContent() {
       email: acc.user.email,
       role: acc.user.role,
       status: 'active',
-      joinDate: 'Lưu trong CSDL',
+      joinDate: 'Demo cục bộ (localStorage)',
       isFromDb: true,
     }))
 
@@ -83,7 +83,7 @@ function AdminDashboardContent() {
     const success = updateUserRoleInDb(targetEmail, newRole)
 
     if (success) {
-      setDbNotification(`Đã cập nhật Cơ sở dữ liệu: Phân quyền "${newRole === 'admin' ? 'Quản trị viên (Admin)' : 'Người dùng (User)'}" cho ${targetEmail}`)
+      setDbNotification(`Đã cập nhật lưu trữ demo cục bộ: Phân quyền "${newRole === 'admin' ? 'Quản trị viên (Admin)' : 'Người dùng (User)'}" cho ${targetEmail}`)
       loadUsers()
     } else {
       // If user was only a mock user, persist it to DB with new role
@@ -101,7 +101,7 @@ function AdminDashboardContent() {
       }
       localStorage.setItem('ai-lab-accounts', JSON.stringify(accounts))
       window.dispatchEvent(new CustomEvent('ai-lab-database-updated', { detail: { email: normalized, role: newRole } }))
-      setDbNotification(`Đã lưu vào Cơ sở dữ liệu: Phân quyền "${newRole === 'admin' ? 'Quản trị viên (Admin)' : 'Người dùng (User)'}" cho ${targetEmail}`)
+      setDbNotification(`Đã lưu vào lưu trữ demo cục bộ: Phân quyền "${newRole === 'admin' ? 'Quản trị viên (Admin)' : 'Người dùng (User)'}" cho ${targetEmail}`)
       loadUsers()
     }
 
@@ -119,11 +119,11 @@ function AdminDashboardContent() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <h1 className="text-3xl font-bold text-foreground">Bảng điều khiển Admin</h1>
+              <h1 className="text-3xl font-bold text-foreground">Bảng điều khiển Admin · Demo</h1>
               <RoleBadge role="admin" size="md" />
             </div>
             <p className="text-muted-foreground">
-              Xin chào, <span className="text-foreground font-medium">{user?.name}</span>. Quản lý toàn bộ hệ thống AI Lab tại đây.
+              Xin chào, <span className="text-foreground font-medium">{user?.name}</span>. Đây là giao diện quản trị demo trong trình duyệt.
             </p>
           </div>
           <div className="flex gap-2">
@@ -132,9 +132,9 @@ function AdminDashboardContent() {
               className="flex items-center gap-2 px-3.5 py-2 rounded-lg border border-border text-sm font-medium hover:bg-muted/50 transition-colors"
             >
               <RefreshCw className="w-4 h-4" />
-              Làm mới CSDL
+              Làm mới demo cục bộ
             </button>
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+            <button disabled title="Chưa khả dụng trong demo" className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
               <UserPlus className="w-4 h-4" />
               Thêm người dùng
             </button>
@@ -146,10 +146,10 @@ function AdminDashboardContent() {
           <Shield className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
           <div className="text-xs space-y-1">
             <p className="font-semibold text-foreground">
-              Chính sách bảo mật phân quyền AI Lab:
+              Demo xác thực và phân quyền · Không dùng cho production:
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Tất cả tài khoản khi đăng ký ngoài giao diện đều mặc định mang vai trò <strong>Người dùng (User)</strong> và không hiển thị tùy chọn cấp quyền Admin. Phân quyền Admin chỉ có hiệu lực khi quản trị viên can thiệp trực tiếp vào <strong>Cơ sở dữ liệu (Database)</strong> hoặc phân quyền tại danh sách người dùng dưới đây.
+              Tài khoản và vai trò demo được lưu trong localStorage của trình duyệt; đây không phải xác thực hay phân quyền bảo mật phía máy chủ. Các thống kê, mức tăng trưởng và nhật ký dưới đây là dữ liệu mẫu cố định, không phản ánh người dùng, huấn luyện hoặc hệ thống thực tế. Danh sách trộn tài khoản demo cục bộ và tài khoản mẫu; thay đổi vai trò chỉ có tác dụng cục bộ.
             </p>
           </div>
         </div>
@@ -180,11 +180,11 @@ function AdminDashboardContent() {
                 </div>
                 <span className="text-xs font-medium text-green-500 bg-green-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
                   <TrendingUp className="w-3 h-3" />
-                  {stat.change}
+                  {stat.change} (mẫu)
                 </span>
               </div>
               <p className="text-2xl font-bold text-foreground">{stat.value}</p>
-              <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
+              <p className="text-sm text-muted-foreground mt-1">{stat.label} (mẫu)</p>
             </div>
           ))}
         </div>
@@ -195,7 +195,7 @@ function AdminDashboardContent() {
             <div className="flex items-center justify-between px-5 py-4 border-b border-border">
               <div className="flex items-center gap-2">
                 <Users className="w-5 h-5 text-primary" />
-                <h2 className="font-semibold text-foreground">Người dùng &amp; Phân quyền CSDL</h2>
+                <h2 className="font-semibold text-foreground">Người dùng &amp; Phân quyền demo cục bộ</h2>
               </div>
               <span className="text-xs text-muted-foreground">
                 Tổng cộng: <strong>{usersList.length}</strong> tài khoản
@@ -208,7 +208,7 @@ function AdminDashboardContent() {
                     <th className="text-left px-5 py-3 font-medium">Người dùng</th>
                     <th className="text-left px-5 py-3 font-medium">Vai trò hiện tại</th>
                     <th className="text-left px-5 py-3 font-medium">Nguồn dữ liệu</th>
-                    <th className="text-right px-5 py-3 font-medium">Phân quyền CSDL</th>
+                    <th className="text-right px-5 py-3 font-medium">Phân quyền demo cục bộ</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -233,7 +233,7 @@ function AdminDashboardContent() {
                       <td className="px-5 py-3">
                         <span className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded border border-border/80 bg-muted/40 text-muted-foreground">
                           <Database className="w-3 h-3 text-primary" />
-                          {u.joinDate}
+                          {u.isFromDb ? u.joinDate : 'Tài khoản mẫu'}
                         </span>
                       </td>
                       <td className="px-5 py-3 text-right">
@@ -245,7 +245,7 @@ function AdminDashboardContent() {
                                 ? 'border-amber-500/40 text-amber-500 hover:bg-amber-500/10'
                                 : 'border-primary/40 text-primary hover:bg-primary/10'
                             }`}
-                            title={`Chuyển vai trò sang ${u.role === 'admin' ? 'User' : 'Admin'} trong CSDL`}
+                            title={`Chuyển vai trò sang ${u.role === 'admin' ? 'User' : 'Admin'} trong demo cục bộ`}
                           >
                             {u.role === 'admin' ? (
                               <>
@@ -260,7 +260,7 @@ function AdminDashboardContent() {
                             )}
                           </button>
 
-                          <button className="p-1.5 rounded-lg hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-colors">
+                          <button disabled aria-label="Xem tài khoản · Chưa khả dụng" className="p-1.5 rounded-lg hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-colors">
                             <Eye className="w-3.5 h-3.5" />
                           </button>
                         </div>
@@ -277,7 +277,7 @@ function AdminDashboardContent() {
             <div className="flex items-center justify-between px-5 py-4 border-b border-border">
               <div className="flex items-center gap-2">
                 <BarChart3 className="w-5 h-5 text-primary" />
-                <h2 className="font-semibold text-foreground">Nhật ký hệ thống</h2>
+                <h2 className="font-semibold text-foreground">Nhật ký mẫu (cố định)</h2>
               </div>
             </div>
             <div className="divide-y divide-border/50">
@@ -307,12 +307,14 @@ function AdminDashboardContent() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { title: 'Quản lý người dùng', desc: 'Thêm, sửa, xoá, phân quyền CSDL', icon: Users, color: 'text-blue-500', bg: 'bg-blue-500/10', border: 'border-blue-500/20' },
+              { title: 'Quản lý người dùng', desc: 'Thêm, sửa, xoá, phân quyền demo cục bộ', icon: Users, color: 'text-blue-500', bg: 'bg-blue-500/10', border: 'border-blue-500/20' },
               { title: 'Quản lý Labs', desc: 'Tạo, chỉnh sửa bài lab', icon: FlaskConical, color: 'text-green-500', bg: 'bg-green-500/10', border: 'border-green-500/20' },
               { title: 'Quản lý Dataset', desc: 'Upload, xoá, phân loại', icon: Database, color: 'text-purple-500', bg: 'bg-purple-500/10', border: 'border-purple-500/20' },
-              { title: 'Cài đặt hệ thống', desc: 'Cấu hình, bảo mật, sao lưu CSDL', icon: Settings, color: 'text-amber-500', bg: 'bg-amber-500/10', border: 'border-amber-500/20' },
+              { title: 'Cài đặt hệ thống', desc: 'Cấu hình, bảo mật, sao lưu demo cục bộ', icon: Settings, color: 'text-amber-500', bg: 'bg-amber-500/10', border: 'border-amber-500/20' },
             ].map((tool) => (
               <button
+                disabled
+                title="Chưa khả dụng trong demo"
                 key={tool.title}
                 className={`rounded-xl border ${tool.border} ${tool.bg} p-5 text-left hover:scale-[1.02] transition-all group`}
               >

@@ -9,43 +9,43 @@ const features = [
   {
     icon: Zap,
     title: 'Model Playground',
-    description: 'Upload model AI, chạy inference trên ảnh/video ngay lập tức',
+    description: 'Đếm trái cây trên ảnh với các model FruitCount được triển khai',
     status: 'Có sẵn',
     statusColor: 'bg-success/20 text-success',
   },
   {
     icon: Database,
     title: 'Data Lab',
-    description: 'Phân tích CSV/Excel, chọn thuật toán ML và xem kết quả',
-    status: 'Có sẵn',
-    statusColor: 'bg-success/20 text-success',
+    description: 'Demo giao diện với dữ liệu mẫu cố định; chưa phân tích tệp hoặc huấn luyện',
+    status: 'Demo',
+    statusColor: 'bg-info/20 text-info',
   },
   {
     icon: BarChart3,
     title: 'Algorithm Visualizer',
-    description: 'Animation thuật toán từng bước với giải thích chi tiết',
-    status: 'V2',
+    description: 'Bản xem trước; chưa có animation thuật toán',
+    status: 'Demo · Chưa khả dụng',
     statusColor: 'bg-info/20 text-info',
   },
   {
     icon: Lightbulb,
     title: 'Bài Lab hướng dẫn',
-    description: 'Lý thuyết + code + dataset mẫu trong một flow',
-    status: 'V2',
+    description: 'Danh mục demo; các bài thực hành chưa khả dụng',
+    status: 'Demo · Chưa khả dụng',
     statusColor: 'bg-info/20 text-info',
   },
   {
     icon: GitBranch,
-    title: 'Model Benchmark',
-    description: 'So sánh 2 model song song và xem performance metrics',
-    status: 'V3',
-    statusColor: 'bg-warning/20 text-warning',
+    title: 'FruitCount Compare',
+    description: 'So sánh kết quả đếm trái cây từ các model được triển khai',
+    status: 'Có sẵn',
+    statusColor: 'bg-success/20 text-success',
   },
   {
     icon: Share2,
     title: 'Share & Embed',
     description: 'Chia sẻ kết quả qua link và nhúng vào trang web',
-    status: 'V3',
+    status: 'Chưa khả dụng',
     statusColor: 'bg-warning/20 text-warning',
   },
 ]
@@ -64,13 +64,13 @@ export default function Home() {
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <HeroGreeting />
             <h1 className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-              Học AI/ML bằng cách{' '}
+              Đếm trái cây với{' '}
               <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-                thực hành
+                FruitCount AI
               </span>
             </h1>
             <p className="text-balance text-lg sm:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Không cần cài đặt, không cần GPU. Chạy thẳng trên trình duyệt của bạn. Tất cả đều miễn phí.
+              Mở Playground để đếm trái cây trên ảnh hoặc Compare để so sánh kết quả giữa các model FruitCount.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -79,9 +79,9 @@ export default function Home() {
                   Thử Model Playground →
                 </Button>
               </Link>
-              <Link href="/data-lab">
+              <Link href="/compare">
                 <Button size="lg" variant="outline">
-                  Xem Data Lab →
+                  So sánh model →
                 </Button>
               </Link>
             </div>
@@ -94,7 +94,7 @@ export default function Home() {
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">Các tính năng chính</h2>
               <p className="text-lg text-muted-foreground">
-                Mọi thứ bạn cần để bắt đầu hành trình AI/ML của mình
+                Playground và Compare là công cụ chính. Các mục Demo hoặc Chưa khả dụng chỉ là bản xem trước.
               </p>
             </div>
 
@@ -114,7 +114,7 @@ export default function Home() {
                     {/* Title and Badge */}
                     <div className="flex items-start justify-between mb-3">
                       <h3 className="font-semibold text-lg">{feature.title}</h3>
-                      <span className={`px-2 py-1 rounded text-xs font-medium whitespace-nowrap ml-2 ${feature.statusColor}`}>
+                      <span className={`px-2 py-1 rounded text-xs font-medium text-right ml-2 ${feature.statusColor}`}>
                         {feature.status}
                       </span>
                     </div>
@@ -143,11 +143,9 @@ export default function Home() {
                   Vào Playground
                 </Button>
               </Link>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" variant="outline">
-                  Xem trên GitHub
-                </Button>
-              </a>
+              <Link href="/compare">
+                <Button size="lg" variant="outline">So sánh model</Button>
+              </Link>
             </div>
           </div>
         </section>

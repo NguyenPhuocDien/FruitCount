@@ -1,0 +1,1 @@
+{"count_conf": 0.4, "min_size": 800, "max_size": 1333, "mode": "full", "source": "lunnguyn123/cv-fruitcount-v4", "threshold_source": "runs/faster_rcnn_r50_fpn_v2/evaluation/metrics_test.json: threshold_tuning on val100"}

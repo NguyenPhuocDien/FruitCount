@@ -33,7 +33,12 @@ export async function getLocalModel(id: string) {
 }
 
 export async function listLocalModels() {
-  const entries = await fs.readdir(MODEL_ROOT, { withFileTypes: true })
+  let entries
+  try { entries = await fs.readdir(MODEL_ROOT, { withFileTypes: true }) }
+  catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []
+    throw error
+  }
   return Promise.all(entries.filter(e => e.isDirectory() && /^[a-zA-Z0-9_-]+$/.test(e.name)).map(async e => {
     try {
       const m = await getLocalModel(e.name)

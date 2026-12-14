@@ -1,11 +1,19 @@
 import { InvalidUpload, validateUploadForm } from '@/lib/upload-validation'
 import { NextRequest, NextResponse } from 'next/server'
 import { newRunId, runModelScript, safeUnlink, saveUpload } from '@/lib/python-runner'
+import { authorizeBackend, forwardBackend } from '@/lib/backend'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
 export async function POST(req: NextRequest) {
+  const remote = await forwardBackend(req, '/api/model-info')
+  if (remote) return remote
+  const denied = authorizeBackend(req)
+  if (denied) return denied
+  if (process.env.FRUITCOUNT_ALLOW_MODEL_UPLOAD !== 'true') {
+    return NextResponse.json({ error: 'Server chỉ dùng thư viện model đã cài.' }, { status: 403 })
+  }
   let modelPath: string | null = null
   let labelsPath: string | null = null
   try {

@@ -40,3 +40,7 @@ backend FruitCount/**/*.bin
 analysis_outputs/
 .venv/
 venv/
+backend FruitCount/**/runtime_deps/
+backend FruitCount/**/*.before_recovery.json
+model_recovery_smoke.json
+.deployment/

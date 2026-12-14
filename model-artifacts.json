@@ -1,0 +1,44 @@
+[
+  {
+    "id": "csrnet",
+    "bytes": 40499495,
+    "sha256": "a757669e04e4298a2e24a7e01c34fc691a17e4879af2f471cc8bfec7822d1cbf",
+    "url": "https://github.com/NguyenPhuocDien/FruitCount/releases/download/backend-models-20261214-1/csrnet.pth"
+  },
+  {
+    "id": "deimv2_m",
+    "bytes": 73545266,
+    "sha256": "c342647a088fb800196199b9ce92ca8dfd063bc3011b9f14bee983ffdee331b0",
+    "url": "https://github.com/NguyenPhuocDien/FruitCount/releases/download/backend-models-20261214-1/deimv2_m.pth"
+  },
+  {
+    "id": "dino",
+    "bytes": 466340671,
+    "sha256": "5434dc8382ee0e8ae9bb9b025cdd2caec636ca8172384d18c7938185ffb82a67",
+    "url": "https://github.com/NguyenPhuocDien/FruitCount/releases/download/backend-models-20261214-1/dino.pth"
+  },
+  {
+    "id": "ecdet_m",
+    "bytes": 77781680,
+    "sha256": "ceca5ffae0182df4fa8b741d2e941b75c70ccaf87e1fb4032aa35a396e26c782",
+    "url": "https://github.com/NguyenPhuocDien/FruitCount/releases/download/backend-models-20261214-1/ecdet_m.pth"
+  },
+  {
+    "id": "resnet",
+    "bytes": 173403671,
+    "sha256": "232d4b6ef87f6471c56aa4db52e573b561d94726a7e8c578e862bd467974444b",
+    "url": "https://github.com/NguyenPhuocDien/FruitCount/releases/download/backend-models-20261214-1/resnet.pth"
+  },
+  {
+    "id": "yolo11",
+    "bytes": 40510444,
+    "sha256": "2b386fe4ffb6843e7f2a0de0430fbd8a3892e73e36ae0acf92744391770afae9",
+    "url": "https://github.com/NguyenPhuocDien/FruitCount/releases/download/backend-models-20261214-1/yolo11.pth"
+  },
+  {
+    "id": "yolo8",
+    "bytes": 50625088,
+    "sha256": "65a03e521249e0be118bfaa09d219789da6d324d58bf4ba9d37b1b3a4cf71f60",
+    "url": "https://github.com/NguyenPhuocDien/FruitCount/releases/download/backend-models-20261214-1/yolo8.pth"
+  }
+]

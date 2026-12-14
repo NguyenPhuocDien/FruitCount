@@ -1,14 +1,25 @@
 services:
   - type: web
-    name: website-cv
-    runtime: node
-    plan: free
-    buildCommand: npm install && pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch torchvision && pip install --no-cache-dir -r requirements.txt && npm run build
-    startCommand: npm run serve
+    name: fruitcount-backend
+    runtime: docker
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    # Choose a compute plan after measuring CPU memory; do not assume512MiB is enough.
+    disk:
+      name: fruitcount-models
+      mountPath: /models
+      sizeGB: 5
     envVars:
-      - key: NODE_VERSION
-        value: 20
-      - key: NODE_OPTIONS
-        value: --max-old-space-size=400
-      - key: PYTHON_BIN
-        value: python3
+      - key: FRUITCOUNT_MODEL_ROOT
+        value: /models
+      - key: FRUITCOUNT_TEMP_DIR
+        value: /tmp/fruitcount
+      - key: FRUITCOUNT_BACKEND_TOKEN
+        generateValue: true
+      - key: FRUITCOUNT_ALLOW_MODEL_UPLOAD
+        value: "false"
+      - key: OMP_NUM_THREADS
+        value: "2"
+      - key: MKL_NUM_THREADS
+        value: "2"

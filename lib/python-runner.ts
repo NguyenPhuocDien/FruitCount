@@ -1,10 +1,11 @@
 import { spawn } from 'child_process'
 import path from 'path'
 import fs from 'fs'
+import os from 'os'
 
 export const RESULT_MARKER = '__AILAB_RESULT__'
 const SCRIPT = path.join(/*turbopackIgnore: true*/ process.cwd(), 'scripts', 'run_inference.py')
-const TEMP_DIR = process.env.FRUITCOUNT_TEMP_DIR || path.join(/*turbopackIgnore: true*/ process.cwd(), '.temp_inference')
+const TEMP_DIR = process.env.FRUITCOUNT_TEMP_DIR || path.join(os.tmpdir(), 'fruitcount-inference')
 
 export type PythonResult = { ok: true; data: any } | { ok: false; error: string }
 

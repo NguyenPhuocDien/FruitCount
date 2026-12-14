@@ -1,0 +1,44 @@
+[
+  {
+    "model": "csrnet",
+    "name": "CSRNet FruitCount",
+    "bytes": 40499495,
+    "sha256": "A757669E04E4298A2E24A7E01C34FC691A17E4879AF2F471CC8BFEC7822D1CBF"
+  },
+  {
+    "model": "deimv2_m",
+    "name": "DEIMv2-M — M1 Photometric",
+    "bytes": 73545266,
+    "sha256": "C342647A088FB800196199B9CE92CA8DFD063BC3011B9F14BEE983FFDEE331B0"
+  },
+  {
+    "model": "dino",
+    "name": "DINOv3-S/16 + Faster R-CNN — Original",
+    "bytes": 466340671,
+    "sha256": "5434DC8382EE0E8AE9BB9B025CDD2CAEC636CA8172384D18C7938185FFB82A67"
+  },
+  {
+    "model": "ecdet_m",
+    "name": "ECDet-M O365 — Original",
+    "bytes": 77781680,
+    "sha256": "CECA5FFAE0182DF4FA8B741D2E941B75C70CCAF87E1FB4032AA35A396E26C782"
+  },
+  {
+    "model": "resnet",
+    "name": "Faster R-CNN ResNet50-FPN v2 — MinneApple",
+    "bytes": 173403671,
+    "sha256": "232D4B6EF87F6471C56AA4DB52E573B561D94726A7E8C578E862BD467974444B"
+  },
+  {
+    "model": "yolo11",
+    "name": "YOLO11m FruitCount",
+    "bytes": 40510444,
+    "sha256": "2B386FE4FFB6843E7F2A0DE0430FBD8A3892E73E36AE0ACF92744391770AFAE9"
+  },
+  {
+    "model": "yolo8",
+    "name": "YOLOv8m FruitCount",
+    "bytes": 50625088,
+    "sha256": "65A03E521249E0BE118BFAA09D219789DA6D324D58BF4BA9D37B1B3A4CF71F60"
+  }
+]

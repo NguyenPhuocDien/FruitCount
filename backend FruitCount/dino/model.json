@@ -1,10 +1,14 @@
 {
-  "name": "DINO FruitCount",
+  "name": "DINOv3-S/16 + Faster R-CNN — Original",
   "family": "dino",
   "task": "detection",
   "weights": "best.pth",
   "deployConfig": "deploy_config.json",
   "adapter": "adapter.py",
+  "requiredFiles": [
+    "trained_model.py",
+    "deploy_config.json"
+  ],
   "classes": [
     "fruit"
   ]

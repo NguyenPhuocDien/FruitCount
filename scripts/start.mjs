@@ -74,6 +74,7 @@ const CORE_PACKAGES = {
   ultralytics: 'ultralytics',
   ensemble_boxes: 'ensemble-boxes',
   onnxruntime: 'onnxruntime',
+  timm: 'timm==1.0.22',
   h5py: 'h5py',
 }
 const OPTIONAL_PACKAGES = { tensorflow: 'tensorflow' }
@@ -101,6 +102,10 @@ function pipInstall(python, packages, extra = []) {
 
 function ensurePythonPackages(python) {
   step('Kiểm tra thư viện Python (PyTorch, YOLO, ONNX, TensorFlow)')
+  const timmVersion = spawnSync(python, ['-c', 'import importlib.metadata; print(importlib.metadata.version("timm"))'], { encoding: 'utf8' })
+  if (timmVersion.status !== 0 || timmVersion.stdout.trim() !== '1.0.22') {
+    if (!pipInstall(python, ['timm==1.0.22'])) fail('Cần timm==1.0.22 để chạy DINOv3.')
+  }
 
   if (spawnSync(python, ['-m', 'pip', '--version']).status !== 0) {
     warn('Chưa có pip, đang cài...')

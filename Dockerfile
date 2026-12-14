@@ -9,8 +9,8 @@ RUN npm run build
 
 FROM node:22-bookworm-slim AS runtime
 ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
-ARG TORCH_VERSION=2.6.0
-ARG TORCHVISION_VERSION=0.21.0
+ARG TORCH_VERSION=2.7.1
+ARG TORCHVISION_VERSION=0.22.1
 ARG INSTALL_TENSORFLOW=false
 
 ENV NODE_ENV=production \
@@ -33,7 +33,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-venv libgl1 libglib2.0-0 libgomp1 ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
     && python3 -m venv /opt/venv
-COPY requirements-core.txt requirements.txt /opt/requirements/
+COPY requirements-core.txt requirements.txt requirements-dino.txt /opt/requirements/
 RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel --index-url https://pypi.org/simple \
     # Download ONLY the selected torch wheels from the CPU/CUDA index.
     # Resolve their normal dependencies on PyPI, not the incomplete torch mirror.
@@ -45,7 +45,7 @@ RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel --index-
     && if [ "$INSTALL_TENSORFLOW" = "true" ]; then \
          python -m pip install --no-cache-dir -r /opt/requirements/requirements.txt --index-url https://pypi.org/simple; \
        else \
-         python -m pip install --no-cache-dir -r /opt/requirements/requirements-core.txt --index-url https://pypi.org/simple; \
+         python -m pip install --no-cache-dir -r /opt/requirements/requirements-dino.txt --index-url https://pypi.org/simple; \
        fi \
     && python -m pip check \
     && python -c "import torch, torchvision, cv2, numpy, ultralytics, ensemble_boxes, onnxruntime, h5py"
@@ -54,14 +54,17 @@ WORKDIR /app
 RUN groupadd --gid 10001 fruitcount \
     && useradd --uid 10001 --gid fruitcount --create-home fruitcount \
     && mkdir -p /models /tmp/fruitcount /app/.next/cache \
-    && chown -R fruitcount:fruitcount /app /tmp/fruitcount /home/fruitcount
+    && chown -R fruitcount:fruitcount /app /models /tmp/fruitcount /home/fruitcount
 COPY --from=web-build --chown=fruitcount:fruitcount /app/.next/standalone ./
 COPY --from=web-build --chown=fruitcount:fruitcount /app/.next/static ./.next/static
 COPY --from=web-build --chown=fruitcount:fruitcount /app/public ./public
 # Python files are launched dynamically and must be copied explicitly.
 COPY --chown=fruitcount:fruitcount scripts/*.py ./scripts/
+COPY --chown=fruitcount:fruitcount ["backend FruitCount/", "/app/model-templates/"]
+COPY --chown=fruitcount:fruitcount model-artifacts.json ./model-artifacts.json
+COPY --chown=fruitcount:fruitcount docker/start.sh ./docker/start.sh
 COPY --chown=fruitcount:fruitcount docker/healthcheck.mjs ./docker/healthcheck.mjs
 USER fruitcount
 EXPOSE 3000
-HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 CMD ["node", "docker/healthcheck.mjs"]
-CMD ["node", "server.js"]
+HEALTHCHECK --interval=60s --timeout=40s --start-period=180s --retries=3 CMD ["node", "docker/healthcheck.mjs"]
+CMD ["sh", "docker/start.sh"]

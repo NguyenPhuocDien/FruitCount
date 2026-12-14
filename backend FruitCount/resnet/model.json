@@ -1,9 +1,14 @@
 {
-  "name": "ResNet FruitCount",
+  "name": "Faster R-CNN ResNet50-FPN v2 — MinneApple",
   "family": "resnet",
-  "task": "classification",
+  "task": "detection",
   "weights": "best.pth",
-  "norm": "imagenet",
-  "imgsz": 224,
-  "classes": []
+  "adapter": "adapter.py",
+  "deployConfig": "deploy_config.json",
+  "classes": [
+    "fruit"
+  ],
+  "requiredFiles": [
+    "deploy_config.json"
+  ]
 }

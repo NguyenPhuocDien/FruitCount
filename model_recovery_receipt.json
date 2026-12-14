@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-14",
+  "scope": "local backend only; not pushed to GitHub or deployed to Vercel",
+  "verification": "Each of seven entries returned success:true through scripts/run_inference.py on docs/image1.png. Single-image smoke, not benchmark validation or HTTP end-to-end.",
+  "models": {
+    "csrnet": {"source": "lngbkhnhhong/fruitcount-csrnet-caitien", "file": "fruitcount_compare/best_fruitcount_csrnet.pth", "smoke_count": 102.6994672609331},
+    "yolo8": {"source": "lunnguyn123/yolov8m-dacaitien", "file": "fruitcount_compare/best_fruitcount.pt", "smoke_count": 103},
+    "yolo11": {"source": "nhtnguye/cv-fruitcount", "file": "fruitcount_compare/best_fruitcount.pt", "smoke_count": 103},
+    "dino": {"source": "vyxwolf/fruitcount-dinov3-small-ddp-20261112", "file": "backbone_trials/dinov3_small/best.pt", "architecture": "DINOv3 backbone + Faster R-CNN/FPN", "smoke_count": 94},
+    "resnet": {"source": "lunnguyn123/cv-fruitcount-v4", "file": "runs/faster_rcnn_r50_fpn_v2/weights/best.pt", "architecture": "Faster R-CNN ResNet50-FPN v2", "smoke_count": 56},
+    "deimv2_m": {"source": "vyxwolf/fruitcount-deimv2-m-ddp-m1-v2-20261111-part-2", "file": "fruitcount_deimv2/runs/M1/best.pt", "smoke_count": 97},
+    "ecdet_m": {"source": "vyxwolf/fruitcount-ecdet-m-o365-ddp-20261111", "file": "fruitcount_ecdet/runs/Original/best.pt", "smoke_count": 96}
+  }
+}

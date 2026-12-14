@@ -1,0 +1,7 @@
+{$CADDY_ADDRESS} {
+    request_body {
+        max_size 36MB
+    }
+    reverse_proxy backend:3000
+    encode gzip
+}

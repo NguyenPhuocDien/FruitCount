@@ -20,7 +20,11 @@ venv
 .env.*
 !.env.example
 docs
-backend FruitCount
+backend FruitCount/**/*.pt
+backend FruitCount/**/*.pth
+backend FruitCount/**/runtime_deps
+backend FruitCount/**/*.before_recovery.json
+.deployment
 scripts/test*
 start.bat
 start.sh

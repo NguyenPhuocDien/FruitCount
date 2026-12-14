@@ -43,7 +43,7 @@ function UserDashboardContent() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <h1 className="text-3xl font-bold text-foreground">Dashboard</h1>
+              <h1 className="text-3xl font-bold text-foreground">Dashboard · Demo</h1>
               <RoleBadge role="user" size="md" />
             </div>
             <p className="text-muted-foreground">
@@ -53,10 +53,15 @@ function UserDashboardContent() {
           <Link href="/labs">
             <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
               <BookOpen className="w-4 h-4" />
-              Khám phá Labs
+              Xem danh mục Labs demo
             </button>
           </Link>
         </div>
+
+        <p className="mb-6 rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+          Demo: tài khoản và vai trò chỉ được mô phỏng trong trình duyệt, không phải xác thực production.
+          Tất cả số liệu, tiến độ và gợi ý dưới đây là dữ liệu mẫu cố định; không phản ánh hoạt động hoặc huấn luyện thực tế của bạn.
+        </p>
 
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -66,7 +71,7 @@ function UserDashboardContent() {
                 <stat.icon className={`w-5 h-5 ${stat.color}`} />
               </div>
               <p className="text-2xl font-bold text-foreground">{stat.value}</p>
-              <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
+              <p className="text-sm text-muted-foreground mt-1">{stat.label} (mẫu)</p>
             </div>
           ))}
         </div>
@@ -77,10 +82,10 @@ function UserDashboardContent() {
             <div className="flex items-center justify-between px-5 py-4 border-b border-border">
               <div className="flex items-center gap-2">
                 <FlaskConical className="w-5 h-5 text-primary" />
-                <h2 className="font-semibold text-foreground">Bài Lab gần đây</h2>
+                <h2 className="font-semibold text-foreground">Tiến độ Lab mẫu</h2>
               </div>
               <Link href="/labs" className="text-xs text-primary hover:text-primary/80 font-medium transition-colors">
-                Xem tất cả →
+                Xem demo →
               </Link>
             </div>
             <div className="divide-y divide-border/50">
@@ -120,12 +125,12 @@ function UserDashboardContent() {
             <div className="flex items-center justify-between px-5 py-4 border-b border-border">
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-5 h-5 text-primary" />
-                <h2 className="font-semibold text-foreground">Gợi ý cho bạn</h2>
+                <h2 className="font-semibold text-foreground">Gợi ý mẫu · Chưa khả dụng</h2>
               </div>
             </div>
             <div className="divide-y divide-border/50">
               {suggestedLabs.map((lab, i) => (
-                <button key={i} className="w-full px-5 py-4 hover:bg-muted/30 transition-colors text-left group">
+                <button disabled key={i} className="w-full px-5 py-4 hover:bg-muted/30 transition-colors text-left group">
                   <div className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
                       <lab.icon className="w-4 h-4 text-primary" />
@@ -157,8 +162,7 @@ function UserDashboardContent() {
             <div>
               <h3 className="font-semibold text-foreground">Quyền truy cập của bạn</h3>
               <p className="text-sm text-muted-foreground mt-1">
-                Với vai trò <span className="text-blue-500 font-medium">Người dùng</span>, bạn có thể truy cập: Playground, Data Lab, Visualizer, Labs.
-                Để có quyền quản trị (quản lý người dùng, tạo lab mới...), vui lòng liên hệ quản trị viên.
+                Playground và Compare có thể sử dụng không cần tài khoản. Vai trò demo chỉ phục vụ xem trước giao diện; Data Lab, Visualizer và Labs là các bản demo hoặc chưa khả dụng.
               </p>
             </div>
           </div>

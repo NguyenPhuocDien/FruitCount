@@ -28,9 +28,9 @@ export default function LabsPage() {
 
       <main className="flex-1 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold mb-2">Guided Labs</h1>
+          <h1 className="text-4xl font-bold mb-2">Guided Labs · Demo</h1>
           <p className="text-muted-foreground mb-8">
-            Các bài thực hành có cấu trúc: lý thuyết → thực hành → kiểm tra
+            Danh mục minh họa. Các bài lab chưa khả dụng; chưa có nội dung thực hành, kiểm tra hoặc lưu tiến độ.
           </p>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -51,7 +51,7 @@ export default function LabsPage() {
                 </div>
                 <h3 className="font-semibold text-lg mb-2">{lab.title}</h3>
                 <p className="text-muted-foreground text-sm mb-4">{lab.description}</p>
-                <Button className="w-full">Bắt đầu</Button>
+                <Button className="w-full" disabled>Chưa khả dụng · Demo</Button>
               </div>
             ))}
           </div>

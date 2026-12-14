@@ -1,0 +1,5 @@
+# DINOv3 detector runtime. Install matching torch/torchvision wheels separately
+# for your CPU/CUDA device, as with requirements-core.txt.
+# Standard site-packages replaces backend FruitCount/dino/runtime_deps.
+-r requirements-core.txt
+timm==1.0.22
